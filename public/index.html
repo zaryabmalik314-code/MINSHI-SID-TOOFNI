@@ -492,6 +492,21 @@ html:not([data-theme=light]) .cz{color:#C9FF47}html[data-theme=light] .cz{color:
   .m-num{font-size:30px}.m-nums{margin-bottom:8px}.m-t td{padding:3px 10px}.m-t{margin-bottom:8px}.m-mat{line-height:1.55;font-size:14px}.m-duel>div{padding:12px 18px}.m-duel h3{margin-bottom:4px}.m-duel .m-note{margin-bottom:2px!important}
   #mBox .m-stamps canvas{width:52px;height:52px}
 }
+/* ---- the code ---- */
+.k-pick{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.k-pick button{font:600 14px var(--sans);border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--panel);color:var(--ink-2)}.k-pick button:hover{color:var(--ink)}.k-pick button[aria-pressed=true]{background:var(--panel-3);color:var(--ink);box-shadow:inset 0 0 0 2px #C9FF47}
+.k-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.k-code{background:#080B22;border-radius:14px;padding:10px 0;margin:0;list-style:none;counter-reset:k;overflow-x:auto}
+.k-code li{counter-increment:k;margin:0}.k-code button{display:block;min-width:100%;width:max-content;text-align:left;border:0;background:none;color:#D9DEFF;font:500 15px/1.9 var(--mono);white-space:pre;padding:0 18px 0 0;cursor:pointer;opacity:.5}
+.k-code button:before{content:counter(k);display:inline-block;width:42px;margin-right:14px;text-align:right;color:#8E98C8}
+.k-code .done button{opacity:1}.k-code .now button{opacity:1;background:#2B3470;box-shadow:inset 4px 0 #C9FF47}.k-code button:focus-visible{outline:2px solid #C9FF47;outline-offset:-2px}
+.k-kw{color:#FF8FB0}.k-fn{color:#7CC7FF}.k-nu{color:#FFC46B}.k-st{color:#C9FF47}
+.k-out h3{margin:0 0 8px;font:700 19px/1.4 var(--sans);color:var(--ink);text-wrap:pretty}
+.k-res{background:var(--panel);border-radius:14px;padding:14px 18px;margin-top:12px}.k-res small{display:block;font-size:14px;color:var(--dim);margin-bottom:6px}.k-res pre{margin:0;font:600 16px/1.6 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.k-pics{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.k-pics canvas{width:92px;height:92px;border-radius:8px;display:block;background:#000}.k-pics.one canvas{width:140px;height:140px}
+.k-bars{width:100%;height:92px;display:block;margin-top:12px}
+@media(min-width:761px){.m-nav button{padding-left:7px;padding-right:7px}}
+@media(max-width:760px){.k-two{grid-template-columns:minmax(0,1fr)}.k-code button{font-size:13px;padding-right:12px}.k-code button:before{width:24px;margin-right:10px}.m-nav button:last-child{flex-basis:100%}.m-nav button:last-child span{display:inline}.m-nav button:last-child b{margin-right:7px}}
+.k-pics:not(.one){display:grid;grid-template-columns:repeat(5,minmax(0,92px))}.k-pics:not(.one) canvas{width:100%;height:auto;aspect-ratio:1}
 </style>
 </head>
 <body>
@@ -565,7 +580,7 @@ html:not([data-theme=light]) .cz{color:#C9FF47}html[data-theme=light] .cz{color:
 </div>
 
 <div class="tabs" role="tablist">
-  <button class="tab" role="tab" id="t-maths" aria-selected="false" aria-controls="p-maths">The maths, step by step</button>
+  <button class="tab" role="tab" id="t-maths" aria-selected="false" aria-controls="p-maths">The maths and code</button>
   <button class="tab" role="tab" id="t-noise" aria-selected="false" aria-controls="p-noise">Noise test</button>
   <button class="tab" role="tab" id="t-compressor" aria-selected="true" aria-controls="p-compressor">Live compressor</button>
   <button class="tab" role="tab" id="t-eigendigits" aria-selected="false" aria-controls="p-eigendigits">Eigendigits</button>
@@ -1680,7 +1695,7 @@ window.Show=Show;
 /* ================= THE MATHS: every number below is calculated live ================= */
 var Maths=(function(){
   var X=null,LAB=null,PX=0,step=0,comp=0,kk=8,box,timer=0,NS=.6,NSD=5,EX=4,pw=null;
-  var STEPS=['Pixels','Centre','Find directions','Multiply','Rebuild','Vote','Noise','Where it breaks'];
+  var STEPS=['Pixels','Centre','Find directions','Multiply','Rebuild','Vote','Noise','Where it breaks','The code'];
   function f(v,d){v=+v;if(Math.abs(v)<.5*Math.pow(10,-(d===undefined?2:d)))v=0;return (v<0?'\u2212':'')+Math.abs(v).toFixed(d===undefined?2:d);}
   function sg(v,d){return (v<0?'\u2212 ':'+ ')+Math.abs(v).toFixed(d===undefined?2:d);}
   function sci(v){if(v===0)return '0';var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);if(m.toFixed(2)==='10.00'){m=1;e++;}return m.toFixed(2)+' \u00d7 10<sup>'+(e<0?'\u2212'+(-e):e)+'</sup>';}
@@ -1823,20 +1838,97 @@ var Maths=(function(){
     box.innerHTML+='<div class="m-ctl"><label for="m8s">\u03b5 = <b id="m8n"></b></label><input type="range" id="m8s" min="1" max="12" step=".5"><button class="m-btn hot" id="m8r">Push it over the edge</button></div>'+
      '<div class="m-row top" style="margin-bottom:16px"><div><p class="m-note" style="margin-bottom:6px">The matrix A</p><div class="m-mat" id="m8a"></div></div><div><p class="m-note" style="margin-bottom:6px">A<sup>T</sup>A, as the computer stores it</p><div class="m-mat" id="m8b"></div></div></div><div class="m-duel"><div id="m8x"></div><div id="m8y"></div></div><p class="m-note" id="m8w"></p>';
     function draw(){var e=Math.pow(10,-EX),A=[[1,1],[e,0],[0,e]],a=0,b=0,d=0,i;for(i=0;i<3;i++){a+=A[i][0]*A[i][0];b+=A[i][0]*A[i][1];d+=A[i][1]*A[i][1];}
-      var h=(a-d)/2,l2=(a+d)/2-Math.sqrt(h*h+b*b),s1=l2<0?NaN:Math.sqrt(l2);                 /* textbook: eigenvalues of A'A, then a square root */
+      var h=(a-d)/2,l2=(a+d)/2-Math.sqrt(h*h+b*b),s1=l2>0?Math.sqrt(l2):NaN;                 /* textbook: eigenvalues of A'A, then a square root */
       var zeta=(d-a)/(2*b),t=(zeta<0?-1:1)/(Math.abs(zeta)+Math.sqrt(1+zeta*zeta)),c=1/Math.sqrt(1+t*t),s=c*t,u=0,v=0; /* SVD: one Jacobi rotation on A itself */
       for(i=0;i<3;i++){var p=c*A[i][0]-s*A[i][1],q=s*A[i][0]+c*A[i][1];u=Math.hypot(u,p);v=Math.hypot(v,q);}
       var s2=Math.min(u,v),e1=isNaN(s1)?NaN:Math.abs(s1-e)/e,e2=Math.abs(s2-e)/e;
       el('m8s').value=EX;el('m8n').innerHTML=sci(e);var ee=e.toExponential(1).replace('e-','e\u2212');
       el('m8a').textContent='1        1\n'+ee+'   0\n0        '+ee;el('m8b').textContent=a.toFixed(17)+'   '+b.toFixed(0)+'\n'+b.toFixed(0)+'   '+d.toFixed(17);
-      function card(id,name,how,val,er){var bad=!(er<.01);el(id).className=bad?'bad':'good';el(id).innerHTML='<h3>'+name+'</h3><p class="m-note" style="margin-bottom:10px">'+how+'</p><div class="m-num">'+(isNaN(val)?'nan':sci(val))+'</div><p class="m-note" style="margin-top:8px">'+(isNaN(er)?'Not a number.':er===0?'No error.':'Off by '+(er>=.0001?(er*100).toFixed(er<.01?3:0)+'%':sci(er*100)+'%'))+'</p>';}
+      function card(id,name,how,val,er){var bad=!(er<.01);el(id).className=bad?'bad':'good';el(id).innerHTML='<h3>'+name+'</h3><p class="m-note" style="margin-bottom:10px">'+how+'</p><div class="m-num">'+(isNaN(val)?'nan':sci(val))+'</div><p class="m-note" style="margin-top:8px">'+(isNaN(er)?'No answer. The eigenvalue came out as 0.':er===0?'No error.':'Off by '+(er>=.0001?(er*100).toFixed(er<.01?3:0)+'%':sci(er*100)+'%'))+'</p>';}
       card('m8x','Textbook: A<sup>T</sup>A first','Build A<sup>T</sup>A, find its small eigenvalue, take the square root.',s1,e1);card('m8y','SVD: work on A itself','Rotate the columns of A until they are perpendicular, then measure them.',s2,e2);
       el('m8w').innerHTML=a===1?'<b>\u03b5\u00b2 is gone.</b> The computer keeps about 16 digits, so 1 + \u03b5\u00b2 was rounded to exactly 1. No later step can bring it back.':'Building A<sup>T</sup>A turns \u03b5 into \u03b5\u00b2 = '+sci(e*e)+'. It hides at the end of the number 1 + \u03b5\u00b2, and the computer keeps only about 16 digits.';}
     el('m8s').addEventListener('input',function(){stop();EX=+this.value;draw();});
     el('m8r').addEventListener('click',function(){stop();EX=2;draw();timer=setInterval(function(){EX+=.5;if(EX>=9)stop();draw();fills();},420);});draw();
   }];
-  function head(t,p){box.innerHTML='<div class="m-head"><div><h2>'+t+'</h2><p>'+p+'</p></div><div class="m-go"><button class="m-btn" id="mPrev"'+(step?'':' disabled')+'>Back</button><button class="m-btn hot" id="mNext"'+(step<7?'':' disabled')+'>Next step</button></div></div>';}
-  function go(i){stop();step=Math.max(0,Math.min(7,i));box=el('mBox');if(!X){var a0=new Float32Array(D);for(var j0=0;j0<D;j0++)a0[j0]=SAMP[21*D+j0]/255;use(a0,SAMP_Y[21]);}
+  /* ---------- 9. the code: Python lines, with every result worked out here for the current digit ---------- */
+  var prog=0,line=-1,env={};
+  function vec(v,n,d){var a=[];for(var i=0;i<Math.min(n||4,v.length);i++)a.push(f(v[i],d));return '['+a.join('  ')+(v.length>a.length?'  \u2026':'')+']';}
+  function relu(s){return s>0?s:0;}function sigm(s){return 1/(1+Math.exp(-s));}
+  function lay(h,i,fn){var a=AE['32'],w=a.W[i],b=a.b[i],o=new Float32Array(w.rows);for(var r=0;r<w.rows;r++){var s=b[r];for(var c=0;c<w.cols;c++)s+=h[c]*w.d[r*w.cols+c];o[r]=fn?fn(s):s;}return o;}
+  function on(v){var n=0;for(var i=0;i<v.length;i++)if(v[i]>0)n++;return n;}
+  function same(){return LAB===null?'':env.ans===LAB?'\ncorrect':'\nwrong: it is really a '+LAB;}
+  var PROGS=[
+   {n:'Read a digit',t:'live',c:[
+    ['x = digit.reshape(784)','Unroll the 28 \u00d7 28 picture into one long list.',function(){return {t:'784 numbers, from 0 to 1',p:[[X]]};}],
+    ['xc = x - mean','Subtract the average digit. NumPy does all 784 subtractions in one go.',function(){env.xc=sub(X,MEAN);return {t:'pixel '+(PX+1)+': '+f(X[PX])+' \u2212 '+f(MEAN[PX])+' = '+f(env.xc[PX]),p:[[env.xc,1]]};}],
+    ['z = xc @ W[:32].T','The @ sign means matrix multiply. 784 numbers become 32. This line is PCA.',function(){env.z=pcaEncode(X,32);return {t:'z = '+vec(env.z,4),b:env.z};}],
+    ['x_hat = z @ W[:32] + mean','Go back the other way: 32 numbers become a picture again.',function(){env.r=pcaDecode(env.z);return {t:'original, then rebuilt',p:[[X],[env.r]]};}],
+    ['error = np.mean((x - x_hat) ** 2)','How different are the two pictures? Average the squared differences.',function(){return {t:'error = '+mse(X,env.r).toFixed(4)};}],
+    ['d = np.sqrt(((known - z) ** 2).sum(axis=1))','Measure the distance from our digit to all 4,000 known digits.',function(){var n=KNN_P.rows,o=new Float32Array(n);for(var i=0;i<n;i++){var s=0;for(var j=0;j<32;j++){var e=KNN_P.d[i*32+j]-env.z[j];s+=e*e;}o[i]=Math.sqrt(s);}env.d=o;return {t:'4,000 distances\nd = '+vec(o,4)};}],
+    ['near = np.argsort(d)[:5]','Sort the distances and keep the 5 smallest.',function(){env.near=Array.from(env.d.keys()).sort(function(a,b){return env.d[a]-env.d[b];}).slice(0,5);return {t:'d[near] = '+vec(env.near.map(function(i){return env.d[i];}),5),p:env.near.map(function(i){return [pcaDecode(KNN_P.d.subarray(i*32,i*32+32))];})};}],
+    ['answer = np.bincount(labels[near]).argmax()','Count the votes. The digit with the most votes wins.',function(){var l=env.near.map(function(i){return KNN_Y[i];}),v=new Array(10).fill(0);l.forEach(function(k){v[k]++;});env.ans=v.indexOf(Math.max.apply(null,v));return {t:'votes  = ['+l.join('  ')+']\nanswer = '+env.ans+same()};}]]},
+   {n:'Train PCA',t:'saved',c:[
+    ['mean = X.mean(axis=0)','Average all 30,000 training pictures, pixel by pixel.',function(){return {t:'784 averages',p:[[MEAN]]};}],
+    ['Xc = X - mean','Centre every picture.',function(){return {t:'Xc.shape = (30000, 784)'};}],
+    ['U, S, Vt = np.linalg.svd(Xc, full_matrices=False)','The whole training is this one line. SVD finds every direction at once, and never builds the covariance matrix.',function(){var a=[];for(var i=0;i<4;i++)a.push(Math.sqrt(EVALS[i]*29999));return {t:'S = '+vec(a.concat(0),4,1)};}],
+    ['W = Vt[:32]','Keep the 32 strongest directions. These pictures are the eigendigits.',function(){return {t:'W.shape = (32, 784)',p:[0,1,2,3,4].map(function(i){return [W(i),1];})};}],
+    ['var = S ** 2 / (len(X) - 1)','Squared singular values give the eigenvalues, without ever squaring the matrix.',function(){return {t:'var = '+vec(EVALS,4),b:EVALS.subarray(0,32)};}],
+    ['kept = var[:32].sum() / var.sum()','How much of the variation do 32 directions keep?',function(){return {t:'kept = '+(EVRC[31]*100).toFixed(1)+'%'};}]]},
+   {n:'Find an eigenvector',t:'live',loop:[2,5,60],c:[
+    ['v = rng.standard_normal(784)','Start from 784 random numbers: pure static.',function(){env.v=Float64Array.from(gauss((Math.random()*4e9)>>>0));env.it=0;return {t:'v = '+vec(env.v,4),p:[[env.v,1]]};}],
+    ['v = v / np.linalg.norm(v)','Scale it to length 1.',function(){unit(env.v);return {t:'length of v = 1',p:[[env.v,1]]};}],
+    ['for step in range(60):','Do the next three lines 60 times.',function(){env.it++;return {t:'step '+env.it+' of 60'};}],
+    ['    w = C @ v','Multiply by the covariance matrix. Strong directions grow the most.',function(){env.w=covTimes(env.v);return {t:'w = '+vec(env.w,4,3),p:[[env.w,1]]};}],
+    ['    lam = v @ w','Estimate the eigenvalue.',function(){env.lam=dotp(env.v,env.w);return {t:'lam = '+env.lam.toFixed(3)+'\nfinal answer should be '+EVALS[0].toFixed(2)};}],
+    ['    v = w / np.linalg.norm(w)','Scale back to length 1, then go round again.',function(){env.v=env.w.slice();unit(env.v);return {t:'after step '+env.it+' of 60\nlam = '+env.lam.toFixed(3)+', target '+EVALS[0].toFixed(2),p:[[env.v,1]]};}]]},
+   {n:'Neural network',t:'live',c:[
+    ['h = relu(x @ W1 + b1)','Layer 1: 784 numbers become 128. relu turns every negative number into 0.',function(){env.h=lay(X,0,relu);return {t:on(env.h)+' of 128 neurons are switched on',b:env.h};}],
+    ['h = relu(h @ W2 + b2)','Layer 2: 128 become 64.',function(){env.h=lay(env.h,1,relu);return {t:on(env.h)+' of 64 neurons are switched on',b:env.h};}],
+    ['z = h @ W3 + b3','The bottleneck: only 32 numbers are left, the same as PCA.',function(){env.z=lay(env.h,2);return {t:'z = '+vec(env.z,4),b:env.z};}],
+    ['h = relu(z @ W4 + b4)','Now grow back: 32 become 64.',function(){env.h=lay(env.z,3,relu);return {t:on(env.h)+' of 64 neurons are switched on',b:env.h};}],
+    ['h = relu(h @ W5 + b5)','64 become 128.',function(){env.h=lay(env.h,4,relu);return {t:on(env.h)+' of 128 neurons are switched on',b:env.h};}],
+    ['x_hat = sigmoid(h @ W6 + b6)','128 become 784 pixels. sigmoid keeps each one between 0 and 1.',function(){env.r=lay(env.h,5,sigm);return {t:'original, then rebuilt',p:[[X],[env.r]]};}],
+    ['error = np.mean((x - x_hat) ** 2)','The same error formula as PCA, so the comparison is fair.',function(){return {t:'network error = '+mse(X,env.r).toFixed(4)+'\nPCA error     = '+mse(X,pcaDecode(pcaEncode(X,32))).toFixed(4)};}]]},
+   {n:'nan vs SVD',t:'live',c:[
+    ['eps = 1e-8','Choose a tiny number. It is also the correct answer.',function(){env.e=1e-8;return {t:'eps = 0.00000001'};}],
+    ['X = np.array([[1, 1], [eps, 0], [0, eps]])','A small matrix whose smallest singular value is exactly eps.',function(){return {t:'1      1\n1e-08  0\n0      1e-08'};}],
+    ['C = X.T @ X','The textbook way squares eps. 1 + 0.0000000000000001 gets rounded to 1.',function(){env.a=1+env.e*env.e;return {t:env.a.toFixed(17)+'  1\n1  '+env.a.toFixed(17)};}],
+    ['lam = np.linalg.eigvalsh(C).min()','The smallest eigenvalue should be 0.0000000000000001. It is gone.',function(){env.l=env.a-1;return {t:'lam = '+env.l.toFixed(1)};}],
+    ["s_eig = np.sqrt(lam) if lam > 0 else float('nan')",'Nothing is left to take a square root of, so our code reports nan: no answer.',function(){return {t:'s_eig = '+(env.l>0?Math.sqrt(env.l):'nan')};}],
+    ['s_svd = np.linalg.svd(X, compute_uv=False).min()','SVD works on X itself and never squares it. The answer survives.',function(){var c=Math.SQRT1_2,s=Math.hypot(c-c,c*env.e,c*env.e);return {t:'s_svd = '+s.toExponential(3).replace(/e-(\d)$/,'e-0$1')+'\ncorrect'};}]]}
+  ];
+  function hl(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/('[^']*')|\b(for|in|if|else)\b|\b([a-z_]+)(?=\()|(\b\d[\d.]*(?:e-?\d+)?\b)/g,function(m,a,b,c,d){return '<span class="k-'+(a?'st':b?'kw':c?'fn':'nu')+'">'+m+'</span>';});}
+  DRAW.push(function(){
+    head('The code behind it','Real Python, one line at a time. Press Next line to see what each line does. The app does the same sums in your browser to show the result.');
+    var P=PROGS[prog];line=-1;env={};
+    box.innerHTML+='<div class="k-pick" id="kP"></div><div class="k-two"><div><ol class="k-code" id="kC"></ol><div class="m-ctl" style="margin:12px 0 0"><button class="m-btn hot" id="kN">Next line</button><button class="m-btn" id="kR">Run all</button><button class="m-btn" id="kZ">Start again</button></div></div><div class="k-out" id="kO" aria-live="polite"></div></div>';
+    PROGS.forEach(function(q,i){var b=document.createElement('button');b.textContent=q.n;b.setAttribute('aria-pressed',String(i===prog));b.addEventListener('click',function(){stop();prog=i;go(8);});el('kP').appendChild(b);});
+    P.c.forEach(function(l,i){var li=document.createElement('li'),b=document.createElement('button');b.innerHTML=hl(l[0]);b.addEventListener('click',function(){stop();env={};line=-1;for(var j=0;j<=i;j++)exec(j);paintOut();});li.appendChild(b);el('kC').appendChild(li);});
+    var out=null;
+    function exec(j){line=j;out=P.c[j][2]();}
+    function nxt(){return P.loop&&line===P.loop[1]&&env.it<P.loop[2]?P.loop[0]:line+1;}
+    function ended(){return nxt()>=P.c.length;}
+    function paintOut(){
+      Array.prototype.forEach.call(el('kC').children,function(li,i){li.className=i===line?'now':(i<line||(env.it>1)?'done':'');});
+      el('kN').disabled=!!timer||ended();el('kR').textContent=timer?'Pause':'Run all';el('kR').disabled=!timer&&ended();
+      var o=el('kO');
+      if(line<0){o.innerHTML='<h3>'+(P.t==='saved'?'This is the training code. It ran once in Python, and its results are saved in the app.':'Nothing has run yet.')+'</h3><p class="m-note">Press <b>Next line</b>, or tap any line to jump to it.</p>';return;}
+      o.innerHTML='<h3></h3><div class="k-res"><small>'+(P.t==='saved'?'Saved result from training':'Result, worked out just now')+'</small><pre></pre></div>';
+      o.querySelector('h3').textContent=P.c[line][1];o.querySelector('pre').textContent=out.t;var r=o.querySelector('.k-res');
+      if(out.p){var d=document.createElement('div');d.className='k-pics'+(out.p.length<3?' one':'');out.p.forEach(function(q){var c=document.createElement('canvas');c.width=c.height=280;d.appendChild(c);paint(c,q[0],!!q[1]);});r.appendChild(d);}
+      if(out.b){var c=document.createElement('canvas');c.className='k-bars';r.appendChild(c);var s=setup(c),n=out.b.length,mx=1e-9,neg=0,i;for(i=0;i<n;i++){mx=Math.max(mx,Math.abs(out.b[i]));if(out.b[i]<0)neg=1;}
+        var z=neg?s.h/2:s.h-2,H=neg?s.h/2-2:s.h-4,w=s.w/n;for(i=0;i<n;i++){var v=out.b[i]/mx*H;s.ctx.fillStyle=v<0?'#5CB6FF':'#FF6B8B';s.ctx.fillRect(i*w,v<0?z:z-v,Math.max(1,w-1.5),Math.max(1,Math.abs(v)));}}
+    }
+    el('kN').addEventListener('click',function(){exec(nxt());paintOut();});
+    el('kZ').addEventListener('click',function(){stop();env={};line=-1;paintOut();});
+    el('kR').addEventListener('click',function(){if(timer){stop();paintOut();return;}
+      if(P.loop)timer=setInterval(function(){if(env.it>=3)while(line!==P.loop[1]-1)exec(nxt());exec(nxt());if(ended())stop();paintOut();},env.it>3?90:220);
+      else timer=setInterval(function(){exec(nxt());if(ended())stop();paintOut();},1500);
+      exec(nxt());if(ended())stop();paintOut();});
+    paintOut();
+  });
+  function head(t,p){box.innerHTML='<div class="m-head"><div><h2>'+t+'</h2><p>'+p+'</p></div><div class="m-go"><button class="m-btn" id="mPrev"'+(step?'':' disabled')+'>Back</button><button class="m-btn hot" id="mNext"'+(step<8?'':' disabled')+'>Next step</button></div></div>';}
+  function go(i){stop();step=Math.max(0,Math.min(8,i));box=el('mBox');if(!X){var a0=new Float32Array(D);for(var j0=0;j0<D;j0++)a0[j0]=SAMP[21*D+j0]/255;use(a0,SAMP_Y[21]);}
     Array.prototype.forEach.call(el('mNav').children,function(b,j){if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
     DRAW[step]();fills();box.addEventListener('input',fills);el('mPrev').addEventListener('click',function(){go(step-1);});el('mNext').addEventListener('click',function(){go(step+1);});}
   STEPS.forEach(function(s,i){var b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b><span>'+s+'</span>';b.setAttribute('aria-label','Step '+(i+1)+': '+s);b.addEventListener('click',function(){go(i);});el('mNav').appendChild(b);});
