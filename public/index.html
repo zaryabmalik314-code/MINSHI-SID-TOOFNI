@@ -434,6 +434,64 @@ footer{
   .g-home h2{font-size:52px}.g-home::before{content:"";position:absolute;inset:-50px -80px -30px -30px;z-index:-1;background:linear-gradient(transparent,rgba(4,5,14,.88) 34%)}
   #show .g-link{padding:9px 12px;font-size:13px}.topbar .pills{display:none}
 }
+/* ================= the maths, worked live ================= */
+html:not([data-theme=light]){--bg:#06081A;--bg-2:#0A0D24;--panel:#0F1330;--panel-2:#171C42;--panel-3:#222958;--line:#20264F;--line-2:#333B72;--ink:#F3F5FF;--ink-2:#C3CAEE;--dim:#8E98C8;--faint:#5C669A;--tile:#02030A}
+.tab{font-family:var(--sans)!important;font-size:14px!important;font-weight:600;text-transform:none!important;letter-spacing:0!important}
+.shell h1,#p-noise h2{font-family:"Unbounded",var(--sans);font-weight:900;letter-spacing:-.04em}
+.m-nav{display:flex;gap:6px;margin:18px 0 22px;flex-wrap:wrap}
+.m-nav button{flex:1 1 auto;font:600 14px var(--sans);color:var(--dim);background:var(--panel);border:0;border-radius:10px;padding:11px 12px;cursor:pointer;white-space:nowrap}
+.m-nav button b{font-family:"Unbounded",var(--sans);font-weight:900;margin-right:7px}
+.m-nav button:hover{color:var(--ink)}.m-nav button[aria-current=step]{background:#C9FF47;color:#0B1200}
+.m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:18px}
+.m-head h2{font-family:"Unbounded",var(--sans);font-weight:900;font-size:clamp(24px,2.9vw,40px);letter-spacing:-.045em;line-height:1.05;margin:0 0 10px;color:var(--ink);text-wrap:balance}
+.m-head p{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);max-width:46em}
+.m-go{display:flex;gap:8px;flex:none}
+.m-btn{font:700 14px var(--sans);border:0;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--panel-3);color:var(--ink);white-space:nowrap}
+.m-btn:hover{filter:brightness(1.2)}.m-btn.hot{background:#C9FF47;color:#0B1200}.m-btn:disabled{opacity:.35;cursor:default}
+.m-eq{font:italic 500 clamp(20px,2.3vw,31px)/1.5 "Cambria Math","STIX Two Text",Cambria,Georgia,serif;background:var(--panel);border-radius:14px;padding:12px 22px;margin:0 0 18px;color:var(--ink);overflow-wrap:anywhere}
+.m-eq u{text-decoration:none;font:600 .62em var(--mono);padding:3px 8px;border-radius:7px;background:var(--panel-3)}
+.cx{color:var(--ink)}.cm{color:var(--dim)}.cw{color:#B48CFF}.cz{color:#9BE51E}.cr{color:#5CB6FF}.cn{color:#FF6B8B}
+html:not([data-theme=light]) .cz{color:#C9FF47}html[data-theme=light] .cz{color:#4C7A00}html[data-theme=light] .cw{color:#7040D0}html[data-theme=light] .cr{color:#1768B0}
+.m-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.m-row.top{align-items:flex-start}
+.m-op{font:900 34px "Unbounded",var(--sans);color:var(--dim)}
+.m-fig{margin:0;flex:none}.m-fig canvas{display:block;border-radius:12px;background:#000;width:var(--w,220px);height:var(--w,220px);max-width:100%}
+.m-fig figcaption{font-size:14px;color:var(--ink-2);margin-top:8px;max-width:var(--w,220px);line-height:1.35}
+.m-fig.pick canvas{cursor:crosshair}
+.m-side{flex:1 1 300px;min-width:0}
+.m-num{font-family:"Unbounded",var(--sans);font-weight:900;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.04em;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.m-nums{display:flex;gap:14px 34px;flex-wrap:wrap;margin:0 0 14px}.m-nums small{display:block;font-size:14px;color:var(--dim);margin-top:3px;max-width:17em}
+.m-work{font:500 15px/1.95 var(--mono);color:var(--ink-2);margin:0 0 14px;overflow-wrap:anywhere}.m-work b{color:var(--ink)}
+.m-t{border-collapse:collapse;font:500 15px var(--mono);margin:0 0 14px;width:100%;max-width:640px;font-variant-numeric:tabular-nums}
+.m-t th{font:600 13px var(--sans);color:var(--dim);text-align:right;padding:5px 10px}.m-t td{text-align:right;padding:6px 10px;border-top:1px solid var(--line);color:var(--ink-2)}.m-t tr.sum td{color:var(--ink);font-weight:700;border-top:2px solid var(--line-2)}
+.m-t th:first-child,.m-t td:first-child{text-align:left;padding-left:0}
+.m-note{font-size:15px;line-height:1.55;color:var(--ink-2);margin:0;max-width:44em}.m-note b{color:var(--ink)}
+.m-ctl{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.m-ctl label{font-size:15px;color:var(--ink-2)}.m-ctl input[type=range]{width:min(320px,100%);accent-color:#C9FF47}
+.m-digits{display:flex;gap:6px;flex-wrap:wrap}.m-digits button{font:900 16px "Unbounded",var(--sans);width:42px;height:42px;border:0;border-radius:9px;background:var(--panel-3);color:var(--ink);cursor:pointer}.m-digits button[aria-pressed=true]{background:#C9FF47;color:#0B1200}
+.m-chart{width:100%;height:230px;display:block}
+.m-stamps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.m-stamps div{text-align:center;font:600 13px var(--mono);color:#B48CFF}.m-stamps canvas{width:64px;height:64px;display:block;border-radius:8px;margin-bottom:4px}
+.m-v{display:flex;gap:14px;flex-wrap:wrap}.m-v div{text-align:center;font-size:14px;color:var(--ink-2)}.m-v canvas{width:104px;height:104px;border-radius:10px;display:block;margin-bottom:6px;background:#000}.m-v b{font:900 26px "Unbounded",var(--sans);display:block;color:var(--ink)}
+.m-mat{display:inline-block;border-left:3px solid var(--dim);border-right:3px solid var(--dim);border-radius:8px;padding:6px 14px;font:500 15px/1.9 var(--mono);color:var(--ink);white-space:pre}
+.m-duel{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:14px}
+.m-duel>div{border-radius:16px;padding:18px 20px;background:var(--panel)}.m-duel h3{margin:0 0 10px;font:800 17px "Unbounded",var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.m-duel .bad{background:#5A1230;--dim:#F0B5C6;--ink:#fff;--ink-2:#FFD9E3}.m-duel .good{background:#0F4A32;--dim:#A9E5C8;--ink:#fff;--ink-2:#D5F7E6}
+@media(max-width:760px){.m-head{flex-direction:column;gap:14px}.m-nav button span{display:none}.m-nav button b{margin:0}.m-op{font-size:22px}.m-eq{padding:10px 14px}.m-t{font-size:13px}.m-t td,.m-t th{padding:5px 5px}.m-mat{font-size:12px;padding:4px 8px}}
+.m-t th{text-transform:none!important;letter-spacing:0!important}
+.m-fig{max-width:100%}.m-fig canvas{height:auto;aspect-ratio:1}
+#m3c{margin-bottom:12px}
+#p-maths:not([hidden])~footer>:last-child{display:none}
+@media(max-width:760px){.shell h1{font-size:15px}}
+@media(min-width:761px){
+  body:has(#p-maths:not([hidden])) .topbar{padding:8px 0!important;margin:0 0 8px!important}
+  body:has(#p-maths:not([hidden])) .tabs{margin:0!important}
+  .m-nav{margin:10px 0 14px}.m-nav button{padding:8px 10px}
+  .m-head{margin-bottom:10px}.m-head h2{font-size:clamp(22px,2.3vw,32px);margin-bottom:6px}.m-head p{font-size:16px;line-height:1.4;max-width:62em}
+  .m-eq{padding:4px 18px;margin-bottom:12px;font-size:clamp(19px,1.9vw,26px)}.m-ctl{margin-bottom:10px}
+}
+@media(min-width:761px) and (max-height:760px){
+  #m1{width:340px;height:340px}.m-chart{height:165px}#m3{width:250px;height:250px}#m5a,#m5b{width:205px;height:205px}#m2a,#m2b,#m2c{width:225px;height:225px}#m4g{height:105px!important;margin-top:8px!important}#m4a,#m4b,#m4c{width:140px;height:140px}
+  .m-num{font-size:30px}.m-nums{margin-bottom:8px}.m-t td{padding:3px 10px}.m-t{margin-bottom:8px}.m-mat{line-height:1.55;font-size:14px}.m-duel>div{padding:12px 18px}.m-duel h3{margin-bottom:4px}.m-duel .m-note{margin-bottom:2px!important}
+  #mBox .m-stamps canvas{width:52px;height:52px}
+}
 </style>
 </head>
 <body>
@@ -507,6 +565,7 @@ footer{
 </div>
 
 <div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t-maths" aria-selected="false" aria-controls="p-maths">The maths, step by step</button>
   <button class="tab" role="tab" id="t-noise" aria-selected="false" aria-controls="p-noise">Noise test</button>
   <button class="tab" role="tab" id="t-compressor" aria-selected="true" aria-controls="p-compressor">Live compressor</button>
   <button class="tab" role="tab" id="t-eigendigits" aria-selected="false" aria-controls="p-eigendigits">Eigendigits</button>
@@ -514,6 +573,7 @@ footer{
   <button class="tab" role="tab" id="t-spectrum" aria-selected="false" aria-controls="p-spectrum">Spectrum</button>
 </div>
 
+<section id="p-maths" role="tabpanel" aria-labelledby="t-maths" hidden><nav class="m-nav" id="mNav" aria-label="Steps"></nav><div id="mBox"></div></section>
 <!-- ============ NOISE TEST ============ -->
 <section id="p-noise" role="tabpanel" aria-labelledby="t-noise" hidden>
   <div class="nhero">
@@ -839,8 +899,8 @@ function paint(canvas,arr,diverging){
     for(i=0;i<784;i++){
       v=arr[i]/mx;
       var r,g,b;
-      if(v>=0){r=255;g=Math.round(255-170*v);b=Math.round(255-190*v);}
-      else{v=-v;r=Math.round(255-200*v);g=Math.round(255-130*v);b=255;}
+      if(v>=0){r=Math.round(8+247*v);g=Math.round(9+100*v*v);b=Math.round(26+70*v);}
+      else{v=-v;r=Math.round(8+70*v*v);g=Math.round(9+165*v);b=Math.round(26+229*v);}
       p[i*4]=r;p[i*4+1]=g;p[i*4+2]=b;p[i*4+3]=255;
     }
   }else{
@@ -1512,6 +1572,7 @@ var Show=(function(){
     var ic=im.getContext('2d'),id=ic.getImageData(0,0,140,140);for(var i=0;i<id.data.length;i+=4){id.data[i+3]=id.data[i];id.data[i]=id.data[i+1]=id.data[i+2]=255;}ic.putImageData(id,0,0);
     if(W<761)cls('draw',false);
     cls('landed',false);setFocus(-1);go.t=to.slice();go.d=1.7;spin=.0012;
+    Maths.use(x,null);
     var side=[0,1,2].map(function(j){return to[j]+R[2][j]*1.5+R[0][j]*-1.1+R[1][j]*-.5;});
     comet={from:side,to:to,bend:R[1].map(function(v){return v*.45;}),t0:performance.now(),nb:nb,img:im};
     snd.whoosh();warp=.5;
@@ -1592,7 +1653,7 @@ var Show=(function(){
   function home(){tok++;g=null;comet=null;bits=[];['game','end','draw','landed'].forEach(function(c){cls(c,false);});el('gBack').hidden=true;spin=.0012;setFocus(-1);go.t=[0,0,0];go.d=2.15;}
   el('gPlay').addEventListener('click',play);el('gAgain').addEventListener('click',play);
   el('gBack').addEventListener('click',home);el('gHome').addEventListener('click',home);
-  el('gMath').addEventListener('click',function(){location.hash='noise';});
+  el('gMath').addEventListener('click',function(){location.hash='maths';});
   el('gLab').addEventListener('click',function(){location.hash='galaxy';});
   el('gSound').addEventListener('click',function(){loud=!loud;this.textContent=loud?'Sound on':'Sound off';this.setAttribute('aria-pressed',String(loud));if(loud)snd.ok();});
   window.addEventListener('resize',function(){if(open)size();});
@@ -1616,14 +1677,181 @@ var Show=(function(){
 })();
 window.Show=Show;
 
+/* ================= THE MATHS: every number below is calculated live ================= */
+var Maths=(function(){
+  var X=null,LAB=null,PX=0,step=0,comp=0,kk=8,box,timer=0,NS=.6,NSD=5,EX=4,pw=null;
+  var STEPS=['Pixels','Centre','Find directions','Multiply','Rebuild','Vote','Noise','Where it breaks'];
+  function f(v,d){v=+v;if(Math.abs(v)<.5*Math.pow(10,-(d===undefined?2:d)))v=0;return (v<0?'\u2212':'')+Math.abs(v).toFixed(d===undefined?2:d);}
+  function sg(v,d){return (v<0?'\u2212 ':'+ ')+Math.abs(v).toFixed(d===undefined?2:d);}
+  function sci(v){if(v===0)return '0';var e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);if(m.toFixed(2)==='10.00'){m=1;e++;}return m.toFixed(2)+' \u00d7 10<sup>'+(e<0?'\u2212'+(-e):e)+'</sup>';}
+  function $(q){return box.querySelector(q);}
+  function W(i){return COMPS.d.subarray(i*D,i*D+D);}
+  function sub(a,b){var o=new Float32Array(D);for(var i=0;i<D;i++)o[i]=a[i]-b[i];return o;}
+  function dotp(a,b){var s=0;for(var i=0;i<a.length;i++)s+=a[i]*b[i];return s;}
+  function fig(id,cap,w,cls){return '<figure class="m-fig '+(cls||'')+'" style="--w:'+(w||200)+'px"><canvas id="'+id+'" width="'+(w||200)*2+'" height="'+(w||200)*2+'"></canvas><figcaption>'+cap+'</figcaption></figure>';}
+  function eq(s){return '<div class="m-eq">'+s+'</div>';}
+  function fills(){Array.prototype.forEach.call(box.querySelectorAll('input[type=range]'),function(i){i.style.setProperty('--fill',(i.value-i.min)/(i.max-i.min)*100+'%');});}
+  function stop(){clearInterval(timer);timer=0;}
+  function mark(c,p){var g=c.getContext('2d'),s=c.width/28;g.strokeStyle='#C9FF47';g.lineWidth=5;g.strokeRect((p%28)*s-2,(p/28|0)*s-2,s+4,s+4);}
+  function pickable(ids,cb){ids.forEach(function(id){var c=el(id);c.addEventListener('pointermove',go);c.addEventListener('pointerdown',go);
+    function go(e){var r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*28),y=Math.floor((e.clientY-r.top)/r.height*28);if(x<0||y<0||x>27||y>27)return;PX=y*28+x;cb();}});}
+  function use(x,l){X=x;LAB=l;PX=0;for(var i=0;i<D;i++)if(x[i]-MEAN[i]>x[PX]-MEAN[PX])PX=i;}
+  function sample(d){var c=[],i;for(i=0;i<M.samples.n;i++)if(SAMP_Y[i]===d)c.push(i);i=c[Math.floor(Math.random()*c.length)];
+    var a=new Float32Array(D);for(var j=0;j<D;j++)a[j]=SAMP[i*D+j]/255;use(a,d);}
+
+  /* the covariance matrix, multiplied without ever storing its 784 x 784 numbers */
+  function covTimes(v){var o=new Float64Array(D);for(var i=0;i<KMAX;i++){var w=W(i),s=EVALS[i]*dotp(w,v);for(var j=0;j<D;j++)o[j]+=s*w[j];}return o;}
+  function unit(v){var n=Math.sqrt(dotp(v,v));for(var i=0;i<v.length;i++)v[i]/=n;return n;}
+  var U1=null;
+  function best(){if(U1)return U1;U1=Float64Array.from(W(0));for(var i=0;i<130;i++){U1=covTimes(U1);unit(U1);}return U1;}
+  function angle(v){var u=best(),c=dotp(u,v),s=0;for(var i=0;i<D;i++){var d=v[i]-c*u[i];s+=d*d;}return Math.atan2(Math.sqrt(s),Math.abs(c));}
+  function restart(){var g=Float64Array.from(gauss((Math.random()*4e9)>>>0));unit(g);pw={v:g,t:0,l:0,e:[angle(g)]};}
+
+  var DRAW=[
+  function(){                                                     /* 1 pixels */
+    head('A picture is just 784 numbers','To the computer there is no \u201cdigit\u201d here, only a list. 0 is black and 1 is white. Move over the picture to read any pixel.');
+    box.innerHTML+=eq('<span class="cx">x</span> = [ x<sub>1</sub>, x<sub>2</sub>, \u2026, x<sub>784</sub> ] <u id="m1e"></u>')+
+     '<div class="m-row top">'+fig('m1','',430,'pick')+'<div class="m-side"><div class="m-nums"><div><div class="m-num" id="m1v"></div><small id="m1w"></small></div></div>'+
+     '<p class="m-note" style="margin-bottom:10px"><b>Pick a digit.</b> The next seven steps use it.</p><div class="m-digits" id="m1d"></div>'+
+     '<p class="m-note" style="margin:18px 0 10px"><b>Or draw your own.</b></p><div class="m-row" style="align-items:flex-end"><canvas id="m1p" width="280" height="280" style="width:150px;height:150px;border-radius:12px;background:#000;cursor:crosshair;touch-action:none"></canvas><button class="m-btn" id="m1c">Clear</button></div></div></div>';
+    function draw(){var c=el('m1'),g=c.getContext('2d'),s=c.width/28;
+      for(var i=0;i<D;i++){var v=X[i],q=Math.round(v*255),x=(i%28)*s,y=(i/28|0)*s;g.fillStyle='rgb('+q+','+q+','+q+')';g.fillRect(x,y,s+1,s+1);
+        g.fillStyle=v>.5?'#10142E':(v>.02?'#C9D2FF':'#3A4378');g.font='600 '+s*.4+'px "IBM Plex Mono",monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(v>.995?'1':v<.005?'0':'.'+('0'+Math.round(v*100)).slice(-2),x+s/2,y+s/2+1);}
+      mark(c,PX);el('m1v').textContent=f(X[PX]);el('m1w').innerHTML='row '+((PX/28|0)+1)+', column '+(PX%28+1)+' = number '+(PX+1)+' in the list';
+      el('m1e').textContent='number '+(PX+1)+' is '+f(X[PX]);
+      Array.prototype.forEach.call(el('m1d').children,function(b,d){b.setAttribute('aria-pressed',String(d===LAB));});}
+    for(var d=0;d<10;d++)(function(d){var b=document.createElement('button');b.textContent=d;b.addEventListener('click',function(){sample(d);wipe();draw();});el('m1d').appendChild(b);})(d);
+    var p=el('m1p'),g=p.getContext('2d'),at=null;function wipe(){g.fillStyle='#000';g.fillRect(0,0,280,280);}wipe();
+    function pt(e){var r=p.getBoundingClientRect();return [(e.clientX-r.left)*280/r.width,(e.clientY-r.top)*280/r.height];}
+    function ln(q){g.strokeStyle='#fff';g.lineWidth=24;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(at[0],at[1]);g.lineTo(q[0]+.01,q[1]);g.stroke();at=q;var v=padToVector(p);if(v){use(v,null);draw();}}
+    p.addEventListener('pointerdown',function(e){p.setPointerCapture(e.pointerId);at=pt(e);ln(at);});p.addEventListener('pointermove',function(e){if(at)ln(pt(e));});
+    ['pointerup','pointercancel'].forEach(function(n){p.addEventListener(n,function(){at=null;});});el('m1c').addEventListener('click',wipe);
+    pickable(['m1'],draw);draw();
+  },
+  function(){                                                     /* 2 centre */
+    head('Subtract the average digit','What every digit has in common tells us nothing. So we remove it and keep only what makes this one different.');
+    box.innerHTML+=eq('<span class="cx">x</span> \u2212 <span class="cm">\u03bc</span> <u id="m2e"></u>')+'<div class="m-row">'+fig('m2a','<b class="cx">x</b>, your digit',250,'pick')+'<div class="m-op">\u2212</div>'+fig('m2b','<b class="cm">\u03bc</b>, the average of 30,000 digits',250,'pick')+'<div class="m-op">=</div>'+fig('m2c','what is left: red is extra ink, blue is missing ink',250,'pick')+'</div><p class="m-note" style="margin-top:18px">Move over any picture. The same pixel is marked in all three, and its sum is worked out at the top.</p>';
+    var c=sub(X,MEAN);
+    function draw(){paint(el('m2a'),X,false);paint(el('m2b'),MEAN,false);paint(el('m2c'),c,true);['m2a','m2b','m2c'].forEach(function(i){mark(el(i),PX);});
+      el('m2e').innerHTML='pixel '+(PX+1)+': '+f(X[PX])+' \u2212 '+f(MEAN[PX])+' = '+f(c[PX]);}
+    pickable(['m2a','m2b','m2c'],draw);draw();
+  },
+  function(){                                                     /* 3 power iteration */
+    head('Find the direction where digits differ most','Start with pure static. Multiply it by the covariance matrix again and again. The strongest direction grows fastest, until it is all that is left. This is power iteration, and it finds the first eigenvector.');
+    if(!pw)restart();
+    box.innerHTML+=eq('<span class="cw">v</span> \u2190 C<span class="cw">v</span> / \u2016C<span class="cw">v</span>\u2016')+
+     '<div class="m-row top">'+fig('m3','<b class="cw">v</b>, right now',300)+'<div class="m-side"><div class="m-ctl"><button class="m-btn hot" id="m3r"></button><button class="m-btn" id="m3s">One step</button><button class="m-btn" id="m3n">New static</button></div>'+
+     '<div class="m-nums"><div><div class="m-num" id="m3t"></div><small>multiplications</small></div><div><div class="m-num" id="m3a"></div><small>away from the true eigenvector</small></div><div><div class="m-num cw" id="m3l"></div><small>eigenvalue estimate. SVD in Python gave '+EVALS[0].toFixed(2)+'</small></div></div>'+
+     '<canvas class="m-chart" id="m3c"></canvas><p class="m-note">Each step shrinks the error by about \u03bb<sub>2</sub>/\u03bb<sub>1</sub> = '+EVALS[1].toFixed(2)+' / '+EVALS[0].toFixed(2)+' = <b>'+(EVALS[1]/EVALS[0]).toFixed(2)+'</b>. The dashed line is that prediction.</p></div></div>';
+    function draw(){paint(el('m3'),pw.v,true);el('m3t').textContent=pw.t;var a=angle(pw.v)*180/Math.PI;el('m3a').innerHTML=a>=.01?a.toFixed(a<1?2:1)+'\u00b0':'under 0.01\u00b0';el('m3l').textContent=pw.t?pw.l.toFixed(2):'\u2013';
+      el('m3r').textContent=timer?'Stop':(pw.t>=60?'Run again':'Run it');el('m3s').disabled=!!timer||pw.t>=60;chart();}
+    function one(){var o=covTimes(pw.v);pw.l=dotp(pw.v,o);unit(o);pw.v=o;pw.t++;pw.e.push(angle(o));if(pw.t>=60)stop();draw();}
+    function chart(){var c=el('m3c'),s=setup(c),g=s.ctx,w=s.w,h=s.h,L=64,B=34,lo=-8,hi=.3;
+      function px(t){return L+t/60*(w-L-12);}function py(v){return 10+(hi-Math.max(lo,Math.log10(v)))/(hi-lo)*(h-B-10);}
+      g.font='12px '+css('--mono');g.lineWidth=1;[0,-2,-4,-6,-8].forEach(function(p){g.strokeStyle=css('--line');g.beginPath();g.moveTo(L,py(Math.pow(10,p)));g.lineTo(w-12,py(Math.pow(10,p)));g.stroke();g.fillStyle=css('--dim');g.textAlign='right';g.fillText(p?'10^'+p:'1',L-8,py(Math.pow(10,p))+4);});
+      g.textAlign='center';[0,20,40,60].forEach(function(t){g.fillText(t,px(t),h-B+16);});g.fillText('multiplications (error, log scale)',(L+w)/2,h-3);
+      var r=EVALS[1]/EVALS[0],n=pw.e.length-1;
+      if(n>8){var b=pw.e[n];g.setLineDash([6,6]);g.strokeStyle=css('--dim');g.lineWidth=2;g.beginPath();for(var t=0;t<=60;t++){var v=b*Math.pow(r,t-n);if(Math.log10(v)>hi)continue;g.lineTo(px(t),py(v));}g.stroke();g.setLineDash([]);}
+      g.strokeStyle='#B48CFF';g.lineWidth=4;g.lineJoin='round';g.beginPath();pw.e.forEach(function(v,t){g[t?'lineTo':'moveTo'](px(t),py(v));});g.stroke();}
+    el('m3r').addEventListener('click',function(){if(timer){stop();draw();return;}if(pw.t>=60)restart();timer=setInterval(one,130);draw();});
+    el('m3s').addEventListener('click',one);el('m3n').addEventListener('click',function(){stop();restart();draw();});draw();
+  },
+  function(){                                                     /* 4 dot product */
+    head('Multiply, add up, get one number','Lay a direction over the digit. Multiply each pair of pixels and add all 784 results. That single number says how much of this pattern the digit contains.');
+    box.innerHTML+=eq('<span class="cz">z<sub id="m4k"></sub></span> = \u03a3 (<span class="cx">x</span> \u2212 <span class="cm">\u03bc</span>) \u00d7 <span class="cw">w</span> = <span class="cz" id="m4z"></span>')+
+     '<div class="m-ctl"><label for="m4s">Direction <b id="m4n"></b> of 32</label><input type="range" id="m4s" min="1" max="32"><button class="m-btn hot" id="m4r">Add it up</button></div>'+
+     '<div class="m-row top"><div><div class="m-row">'+fig('m4a','centred digit',165)+'<div class="m-op">\u00d7</div>'+fig('m4b','direction <b class="cw">w</b>',165)+'<div class="m-op">=</div>'+fig('m4c','the 784 products',165)+'</div><canvas class="m-chart" id="m4g" style="height:150px;margin-top:14px"></canvas></div>'+
+     '<div class="m-side"><table class="m-t"><thead><tr><th>Pixel</th><th>x \u2212 \u03bc</th><th>w</th><th>product</th></tr></thead><tbody id="m4t"></tbody></table><p class="m-note">Red products push the total up and blue ones pull it down.</p></div></div>';
+    var c=sub(X,MEAN),at=D;
+    function prod(){var w=W(comp),o=new Float32Array(D);for(var i=0;i<D;i++)o[i]=c[i]*w[i];return o;}
+    function draw(){var w=W(comp),p=prod(),i,run=[0];for(i=0;i<D;i++)run.push(run[i]+p[i]);
+      el('m4s').value=comp+1;el('m4n').textContent=comp+1;el('m4k').textContent=comp+1;el('m4z').textContent=f(run[at],3);
+      paint(el('m4a'),c,true);paint(el('m4b'),w,true);paint(el('m4c'),p,true);
+      if(at<D){var g=el('m4c').getContext('2d'),s=el('m4c').width/28;g.fillStyle='#02030A';g.fillRect(0,(at/28|0)*s,28*s,28*s);}
+      var idx=Array.from(p.keys()).sort(function(a,b){return Math.abs(p[b])-Math.abs(p[a]);}).slice(0,5),five=0;
+      el('m4t').innerHTML=idx.map(function(i){five+=p[i];return '<tr><td>'+(i+1)+'</td><td>'+f(c[i],3)+'</td><td>'+f(w[i],3)+'</td><td>'+f(p[i],3)+'</td></tr>';}).join('')+'<tr><td colspan="3">the other 779 pixels</td><td>'+f(run[D]-five,3)+'</td></tr><tr class="sum"><td colspan="3">all 784 added up = z<sub>'+(comp+1)+'</sub></td><td>'+f(run[D],3)+'</td></tr>';
+      var S=setup(el('m4g')),q=S.ctx,mx=Math.max.apply(null,run),mn=Math.min.apply(null,run),L=52;
+      function px(i){return L+i/D*(S.w-L-8);}function py(v){return 12+(mx-v)/((mx-mn)||1)*(S.h-42);}
+      q.strokeStyle=css('--line-2');q.lineWidth=1;q.beginPath();q.moveTo(L,py(0));q.lineTo(S.w-8,py(0));q.stroke();q.fillStyle=css('--dim');q.font='12px '+css('--mono');q.textAlign='right';q.fillText('0',L-8,py(0)+4);
+      q.textAlign='center';q.fillText('running total, pixel 1 to 784',(L+S.w)/2,S.h-4);
+      q.strokeStyle=css('--ink');q.lineWidth=3;q.beginPath();for(i=0;i<=at;i++)q[i?'lineTo':'moveTo'](px(i),py(run[i]));q.stroke();q.fillStyle='#C9FF47';q.beginPath();q.arc(px(at),py(run[at]),6,0,6.3);q.fill();}
+    el('m4s').addEventListener('input',function(){stop();at=D;comp=+this.value-1;draw();});
+    el('m4r').addEventListener('click',function(){stop();at=0;timer=setInterval(function(){at=Math.min(D,at+14);if(at===D)stop();draw();},45);draw();});draw();
+  },
+  function(){                                                     /* 5 rebuild */
+    head('Rebuild the digit from those numbers','Start from the average digit. Add each direction, multiplied by its number. More numbers give a sharper picture.');
+    box.innerHTML+=eq('<span class="cr">x\u0302</span> = <span class="cm">\u03bc</span> <span id="m5q"></span>')+
+     '<div class="m-ctl"><label for="m5s">Use <b id="m5n"></b> numbers</label><input type="range" id="m5s" min="0" max="100"><button class="m-btn hot" id="m5r">Build it up</button></div>'+
+     '<div class="m-row top">'+fig('m5a','<b class="cx">x</b>, the original',240)+fig('m5b','<b class="cr">x\u0302</b>, rebuilt',240)+'<div class="m-side"><div class="m-nums"><div><div class="m-num" id="m5e"></div><small>average squared error for this digit</small></div><div><div class="m-num" id="m5c"></div><small>fewer numbers than 784</small></div></div><p class="m-note" style="margin-bottom:8px"><b>The last ones added</b></p><div class="m-stamps" id="m5t"></div><p class="m-note" id="m5w"></p></div></div>';
+    var z=pcaEncode(X,100);
+    function draw(){var r=pcaDecode(z.subarray(0,kk)),i,s='';el('m5s').value=kk;el('m5n').textContent=kk;
+      for(i=0;i<Math.min(3,kk);i++)s+=' '+sg(z[i])+' <span class="cw">w<sub>'+(i+1)+'</sub></span>';if(kk>4)s+=' \u2026';if(kk>3)s+=' '+sg(z[kk-1])+' <span class="cw">w<sub>'+kk+'</sub></span>';
+      el('m5q').innerHTML=s||'<u>only the average so far</u>';paint(el('m5a'),X,false);paint(el('m5b'),r,false);el('m5e').textContent=mse(X,r).toFixed(4);el('m5c').textContent=kk?(D/kk).toFixed(kk>40?1:0)+'\u00d7':'\u2013';
+      el('m5t').innerHTML='';for(i=Math.max(0,kk-5);i<kk;i++){var d=document.createElement('div'),c=document.createElement('canvas');c.width=c.height=112;paint(c,W(i),true);d.appendChild(c);d.appendChild(document.createTextNode(sg(z[i])));el('m5t').appendChild(d);}
+      el('m5w').innerHTML=kk?'Over all digits, the first '+kk+' directions keep <b>'+(EVRC[kk-1]*100).toFixed(1)+'%</b> of the variation: their eigenvalues divided by the sum of all eigenvalues.':'With no numbers at all, every digit looks the same.';}
+    el('m5s').addEventListener('input',function(){stop();kk=+this.value;draw();});
+    el('m5r').addEventListener('click',function(){stop();kk=0;draw();timer=setInterval(function(){kk++;if(kk>=32)stop();draw();fills();},170);});draw();
+  },
+  function(){                                                     /* 6 vote */
+    var z=pcaEncode(X,32),p=knn(KNN_P,KNN_Y,z),nb=knn.idx.slice(),a=KNN_P.d.subarray(nb[0]*32,nb[0]*32+32);
+    function dist(n){var s=0;for(var j=0;j<32;j++){var d=KNN_P.d[n*32+j]-z[j];s+=d*d;}return s;}
+    head('Read it by asking the neighbours','Each digit is now a point made of 32 numbers. Measure the distance to all 4,000 known digits. The 5 closest ones vote.');
+    var s=0,t='';for(var j=0;j<4;j++){var d=z[j]-a[j];s+=d*d;t+='<tr><td>z<sub>'+(j+1)+'</sub></td><td>'+f(z[j])+'</td><td>'+f(a[j])+'</td><td>'+f(d*d,3)+'</td></tr>';}
+    var all=dist(nb[0]),votes={};nb.forEach(function(n){votes[KNN_Y[n]]=(votes[KNN_Y[n]]||0)+1;});
+    box.innerHTML+=eq('d = \u221a \u03a3 (<span class="cz">z<sub>i</sub></span> \u2212 a<sub>i</sub>)<sup>2</sup> <u>closest: \u221a'+all.toFixed(2)+' = '+Math.sqrt(all).toFixed(2)+'</u>')+
+     '<div class="m-row top"><div><div class="m-row">'+fig('m6','your digit',150)+'<div class="m-v" id="m6v"></div></div><div class="m-nums" style="margin:22px 0 0"><div><div class="m-num" style="color:'+(LAB===null||LAB===p?'var(--good)':'var(--bad)')+'">It is a '+p+'</div><small style="max-width:26em;font-size:16px">'+Object.keys(votes).sort(function(x,y){return votes[y]-votes[x];}).map(function(k){return votes[k]+(votes[k]>1?' votes':' vote')+' for '+k;}).join(', ')+(LAB===null?'':LAB===p?'. Correct.':'. Wrong: it is really a '+LAB+'.')+'</small></div></div></div>'+
+     '<div class="m-side"><table class="m-t"><thead><tr><th>Distance to the closest</th><th>yours</th><th>theirs</th><th>difference\u00b2</th></tr></thead><tbody>'+t+'<tr><td colspan="3">the other 28 numbers</td><td>'+f(all-s,3)+'</td></tr><tr class="sum"><td colspan="3">added up = d\u00b2</td><td>'+f(all,3)+'</td></tr></tbody></table></div></div>';
+    paint(el('m6'),X,false);
+    nb.forEach(function(n){var d=document.createElement('div'),c=document.createElement('canvas');c.width=c.height=208;paint(c,pcaDecode(KNN_P.d.subarray(n*32,n*32+32)),false);d.appendChild(c);d.insertAdjacentHTML('beforeend','<b>'+KNN_Y[n]+'</b>d = '+Math.sqrt(dist(n)).toFixed(2));el('m6v').appendChild(d);});
+  },
+  function(){                                                     /* 7 noise */
+    head('Why noise cannot get in','Noise spreads evenly over all 784 directions. PCA only listens to 32 of them, so the rest is thrown away. Here we predict how much gets through, then measure it.');
+    box.innerHTML+=eq('<span class="cn">noise left</span> = \u03c3<sup>2</sup> \u00d7 32/784 <u id="m7q"></u>')+
+     '<div class="m-ctl"><label for="m7s">Noise \u03c3 = <b id="m7n"></b></label><input type="range" id="m7s" min="5" max="100"><button class="m-btn" id="m7r">New noise</button></div>'+
+     '<div class="m-row top">'+fig('m7a','digit + noise',190)+fig('m7b','rebuilt from 32 numbers',190)+'<div class="m-side"><table class="m-t"><thead><tr><th>Noise energy per pixel</th><th>predicted</th><th>measured now</th></tr></thead><tbody id="m7t"></tbody></table><div class="m-nums"><div><div class="m-num" id="m7p"></div><small>of this noise got through. The theory says 4.1% on average.</small></div></div><p class="m-note" id="m7w"></p></div></div>';
+    function draw(){var g=gauss(NSD*7919),n=new Float32Array(D),y=new Float32Array(D),i,j;for(i=0;i<D;i++){n[i]=NS*g[i];y[i]=X[i]+n[i];}
+      var o=new Float32Array(D);for(i=0;i<32;i++){var w=W(i),s=dotp(w,n);for(j=0;j<D;j++)o[j]+=s*w[j];}
+      var a=dotp(n,n)/D,b=dotp(o,o)/D,z=pcaEncode(y,32),r=knn(KNN_P,KNN_Y,z);
+      el('m7s').value=Math.round(NS*100);el('m7n').textContent=NS.toFixed(2);el('m7q').textContent=(NS*NS).toFixed(4)+' \u00d7 0.0408 = '+(NS*NS*32/D).toFixed(4);
+      paint(el('m7a'),y,false);paint(el('m7b'),pcaDecode(z),false);
+      el('m7t').innerHTML='<tr><td>going in</td><td>'+(NS*NS).toFixed(4)+'</td><td>'+a.toFixed(4)+'</td></tr><tr class="sum"><td>left after PCA</td><td>'+(NS*NS*32/D).toFixed(4)+'</td><td>'+b.toFixed(4)+'</td></tr>';
+      el('m7p').textContent=(b/a*100).toFixed(1)+'%';el('m7w').innerHTML='PCA reads this one as <b>'+r+'</b>'+(LAB===null?'.':LAB===r?', which is correct.':', which is wrong. It is a '+LAB+'.')+' One picture varies by luck, so press New noise a few times and watch it stay near 4%.';}
+    el('m7s').addEventListener('input',function(){NS=+this.value/100;draw();});el('m7r').addEventListener('click',function(){NSD=(Math.random()*1e5)|0;draw();});draw();
+  },
+  function(){                                                     /* 8 breaks */
+    head('Same maths, and one method falls off a cliff','A small matrix with a known answer: its second singular value is exactly \u03b5. Make \u03b5 smaller and ask both methods. Your browser is calculating both right now.');
+    box.innerHTML+='<div class="m-ctl"><label for="m8s">\u03b5 = <b id="m8n"></b></label><input type="range" id="m8s" min="1" max="12" step=".5"><button class="m-btn hot" id="m8r">Push it over the edge</button></div>'+
+     '<div class="m-row top" style="margin-bottom:16px"><div><p class="m-note" style="margin-bottom:6px">The matrix A</p><div class="m-mat" id="m8a"></div></div><div><p class="m-note" style="margin-bottom:6px">A<sup>T</sup>A, as the computer stores it</p><div class="m-mat" id="m8b"></div></div></div><div class="m-duel"><div id="m8x"></div><div id="m8y"></div></div><p class="m-note" id="m8w"></p>';
+    function draw(){var e=Math.pow(10,-EX),A=[[1,1],[e,0],[0,e]],a=0,b=0,d=0,i;for(i=0;i<3;i++){a+=A[i][0]*A[i][0];b+=A[i][0]*A[i][1];d+=A[i][1]*A[i][1];}
+      var h=(a-d)/2,l2=(a+d)/2-Math.sqrt(h*h+b*b),s1=l2<0?NaN:Math.sqrt(l2);                 /* textbook: eigenvalues of A'A, then a square root */
+      var zeta=(d-a)/(2*b),t=(zeta<0?-1:1)/(Math.abs(zeta)+Math.sqrt(1+zeta*zeta)),c=1/Math.sqrt(1+t*t),s=c*t,u=0,v=0; /* SVD: one Jacobi rotation on A itself */
+      for(i=0;i<3;i++){var p=c*A[i][0]-s*A[i][1],q=s*A[i][0]+c*A[i][1];u=Math.hypot(u,p);v=Math.hypot(v,q);}
+      var s2=Math.min(u,v),e1=isNaN(s1)?NaN:Math.abs(s1-e)/e,e2=Math.abs(s2-e)/e;
+      el('m8s').value=EX;el('m8n').innerHTML=sci(e);var ee=e.toExponential(1).replace('e-','e\u2212');
+      el('m8a').textContent='1        1\n'+ee+'   0\n0        '+ee;el('m8b').textContent=a.toFixed(17)+'   '+b.toFixed(0)+'\n'+b.toFixed(0)+'   '+d.toFixed(17);
+      function card(id,name,how,val,er){var bad=!(er<.01);el(id).className=bad?'bad':'good';el(id).innerHTML='<h3>'+name+'</h3><p class="m-note" style="margin-bottom:10px">'+how+'</p><div class="m-num">'+(isNaN(val)?'nan':sci(val))+'</div><p class="m-note" style="margin-top:8px">'+(isNaN(er)?'Not a number.':er===0?'No error.':'Off by '+(er>=.0001?(er*100).toFixed(er<.01?3:0)+'%':sci(er*100)+'%'))+'</p>';}
+      card('m8x','Textbook: A<sup>T</sup>A first','Build A<sup>T</sup>A, find its small eigenvalue, take the square root.',s1,e1);card('m8y','SVD: work on A itself','Rotate the columns of A until they are perpendicular, then measure them.',s2,e2);
+      el('m8w').innerHTML=a===1?'<b>\u03b5\u00b2 is gone.</b> The computer keeps about 16 digits, so 1 + \u03b5\u00b2 was rounded to exactly 1. No later step can bring it back.':'Building A<sup>T</sup>A turns \u03b5 into \u03b5\u00b2 = '+sci(e*e)+'. It hides at the end of the number 1 + \u03b5\u00b2, and the computer keeps only about 16 digits.';}
+    el('m8s').addEventListener('input',function(){stop();EX=+this.value;draw();});
+    el('m8r').addEventListener('click',function(){stop();EX=2;draw();timer=setInterval(function(){EX+=.5;if(EX>=9)stop();draw();fills();},420);});draw();
+  }];
+  function head(t,p){box.innerHTML='<div class="m-head"><div><h2>'+t+'</h2><p>'+p+'</p></div><div class="m-go"><button class="m-btn" id="mPrev"'+(step?'':' disabled')+'>Back</button><button class="m-btn hot" id="mNext"'+(step<7?'':' disabled')+'>Next step</button></div></div>';}
+  function go(i){stop();step=Math.max(0,Math.min(7,i));box=el('mBox');if(!X){var a0=new Float32Array(D);for(var j0=0;j0<D;j0++)a0[j0]=SAMP[21*D+j0]/255;use(a0,SAMP_Y[21]);}
+    Array.prototype.forEach.call(el('mNav').children,function(b,j){if(j===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+    DRAW[step]();fills();box.addEventListener('input',fills);el('mPrev').addEventListener('click',function(){go(step-1);});el('mNext').addEventListener('click',function(){go(step+1);});}
+  STEPS.forEach(function(s,i){var b=document.createElement('button');b.innerHTML='<b>'+(i+1)+'</b><span>'+s+'</span>';b.setAttribute('aria-label','Step '+(i+1)+': '+s);b.addEventListener('click',function(){go(i);});el('mNav').appendChild(b);});
+  return {show:function(){go(step);},stop:stop,next:function(d){go(step+d);},use:use,go:go};
+})();
+
 /* ---------- tabs ---------- */
-var PANELS=['noise','compressor','eigendigits','digit-map','spectrum'];
+var PANELS=['maths','noise','compressor','eigendigits','digit-map','spectrum'];
 function show(name){
   if(PANELS.indexOf(name)<0)name='noise';
   PANELS.forEach(function(p){
     document.getElementById('p-'+p).hidden=(p!==name);
     document.getElementById('t-'+p).setAttribute('aria-selected',String(p===name));
   });
+  if(name==='maths')Maths.show(); else Maths.stop();
   if(name==='noise')drawNoise(); else stopStorm();
   if(name==='digit-map')drawMap();
   if(name==='spectrum'){drawEVR();drawErr();}
@@ -1633,7 +1861,7 @@ PANELS.forEach(function(p){
     if(location.hash.slice(1)!==p)location.hash=p; else show(p);
   });
 });
-function route(){var h=location.hash.slice(1);if(PANELS.indexOf(h)<0)Show.open();else{Show.close();show(h);}}
+function route(){var h=location.hash.slice(1);if(PANELS.indexOf(h)<0)Show.open();else{Show.close();show(h);window.scrollTo(0,0);}}
 window.addEventListener('hashchange',route);
 var resizeT;
 window.addEventListener('resize',function(){
@@ -1738,6 +1966,7 @@ document.addEventListener('keydown',function(e){
   var t=e.target.tagName;
   if(t==='INPUT'&&e.target.type!=='range')return;
   var k=e.key.toLowerCase();
+  if(!el('p-maths').hidden){if(e.target.type!=='range'){if(e.key==='ArrowRight')Maths.next(1);else if(e.key==='ArrowLeft')Maths.next(-1);}return;}
   if(!el('p-noise').hidden){
     if(k==='s'){storm();e.preventDefault();}
     else if(k==='r'){el('nDigit').click();e.preventDefault();}
